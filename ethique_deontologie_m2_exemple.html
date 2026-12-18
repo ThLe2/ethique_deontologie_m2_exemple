@@ -75,7 +75,7 @@ body.vu .cor{display:inline}
  padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .btn:hover{background:var(--prune-fonce)}
 .liste{display:none}body.vu .liste{display:block}
-</style></head>
+.src{font-size:13px;color:var(--gris-moyen);margin:26px 2px 0}@media print{h2{break-after:avoid;page-break-after:avoid}.carte{box-shadow:none}.carte>*:first-child{break-before:avoid}.carte,ol.q,table,.src{break-inside:avoid}td:first-child{white-space:normal!important;width:26%}footer{break-before:avoid;margin-top:14px}.src{margin-top:14px}}</style></head>
 <body>
 <header class="bandeau"><div class="wrap">
  <div class="chapitre">Éthique et déontologie <span>/</span> Module 2</div><h1>Une réclamation qui tourne mal</h1><p class="sous">Exemple commenté — La déontologie vis-à-vis du client</p>
@@ -95,7 +95,7 @@ body.vu .cor{display:inline}
 <div class="liste">
 <h2><span class="num">2 ·</span>Les corrections, une par une</h2>
 <div class="carte">
-<table><thead><tr><th>N°</th><th>Point</th><th>Le raisonnement</th></tr></thead><tbody><tr><td><b>1</b></td><td>La réclamation non reconnue</td><td>Toute expression d'un <b>mécontentement</b> envers le professionnel est une réclamation, quel que soit le canal. Elle s'enregistre, même réglée sur-le-champ (recommandation ACPR 2022-R-01).</td></tr><tr><td><b>2</b></td><td>L'étiquette au lieu de la détection</td><td>Des incidents répétés depuis plusieurs mois sont un <b>critère réglementaire de fragilité financière</b> (art. R. 312-4-3 CMF). La conseillère doit déclencher le dispositif, pas stigmatiser.</td></tr><tr><td><b>3</b></td><td>La vente contraire à l'intérêt du client</td><td>Proposer des produits payants à un client fragile, c'est faire passer l'objectif commercial avant son intérêt. La réglementation impose de lui proposer l'<b>offre spécifique</b> (3 € par mois au plus, frais d'incidents plafonnés).</td></tr><tr><td><b>4</b></td><td>Les délais inventés</td><td><b>Accusé de réception sous 10 jours ouvrables</b>, <b>réponse sous 2 mois</b> au plus à compter de l'envoi de la réclamation : ce sont les délais de l'ACPR.</td></tr><tr><td><b>5</b></td><td>Le commentaire interdit</td><td>Une appréciation subjective et une supposition sur la <b>santé</b> n'ont rien à faire dans le dossier : principe de minimisation et donnée sensible (art. 5 et 9 du RGPD). Le client peut en demander communication.</td></tr><tr><td><b>6</b></td><td>Le recours caché</td><td>Le client doit être informé de la <b>voie de recours à la médiation</b>, gratuite, après une réclamation écrite. Lui dire qu'il n'y a pas de recours est faux.</td></tr></tbody></table>
+<table><thead><tr><th>N°</th><th>Point</th><th>Le raisonnement</th></tr></thead><tbody><tr><td><b>1</b></td><td>La réclamation non reconnue</td><td>Toute expression d'un <b>mécontentement</b> envers le professionnel est une réclamation, quel que soit le canal. Elle s'enregistre, même réglée sur-le-champ (recommandation ACPR 2024-R-02).</td></tr><tr><td><b>2</b></td><td>L'étiquette au lieu de la détection</td><td>Des incidents répétés depuis plusieurs mois sont un <b>critère réglementaire de fragilité financière</b> (art. R. 312-4-3 CMF). La conseillère doit déclencher le dispositif, pas stigmatiser.</td></tr><tr><td><b>3</b></td><td>La vente contraire à l'intérêt du client</td><td>Proposer des produits payants à un client fragile, c'est faire passer l'objectif commercial avant son intérêt. La réglementation impose de lui proposer l'<b>offre spécifique</b> (<span data-x="deonto_offre_specifique_max">3</span> € par mois au plus, frais d'incidents plafonnés).</td></tr><tr><td><b>4</b></td><td>Les délais inventés</td><td><b>Accusé de réception sous <span data-x="reclamation_accuse_jours">10</span> jours ouvrables</b>, <b>réponse sous <span data-x="reclamation_reponse_mois">2</span> mois</b> au plus à compter de l'envoi de la réclamation : ce sont les délais de l'ACPR.</td></tr><tr><td><b>5</b></td><td>Le commentaire interdit</td><td>Une appréciation subjective et une supposition sur la <b>santé</b> n'ont rien à faire dans le dossier : principe de minimisation et donnée sensible (art. 5 et 9 du RGPD). Le client peut en demander communication.</td></tr><tr><td><b>6</b></td><td>Le recours caché</td><td>Le client doit être informé de la <b>voie de recours à la médiation</b>, gratuite, après une réclamation écrite. Lui dire qu'il n'y a pas de recours est faux.</td></tr></tbody></table>
 </div>
 
 <h2><span class="num">3 ·</span>Ce qu'il faut en retenir</h2>
@@ -105,4 +105,11 @@ body.vu .cor{display:inline}
 
 <footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
 </div>
+<script>
+/* Montants et délais lus dans les paramètres du LMS ; à défaut, valeurs inscrites dans la page. */
+(function(){var P={"deonto_offre_specifique_max": 3, "reclamation_accuse_jours": 10, "reclamation_reponse_mois": 2},U="https://ibkvyjlglwufxvzxnysa.supabase.co/rest/v1/parametres_parcours?select=cle,valeur&cle=in.("+Object.keys(P).join(",")+")&apikey=sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX";
+function calc(){document.querySelectorAll("[data-x]").forEach(function(e){try{var v=new Function(Object.keys(P).join(","),"return ("+e.dataset.x+")").apply(null,Object.keys(P).map(function(k){return P[k];}));
+if(isFinite(v))e.textContent=Number(v.toFixed(4)).toLocaleString("fr-FR");}catch(x){}});}
+fetch(U).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(l){l.forEach(function(o){if(o.valeur!==null)P[o.cle]=Number(o.valeur);});calc();document.documentElement.setAttribute("data-param","ok");}).catch(function(){});})();
+</script>
 </body></html>
